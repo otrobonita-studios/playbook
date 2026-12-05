@@ -2,7 +2,7 @@
 param(
     [Parameter(Mandatory, Position = 0)] [string]$TargetDir,
     [ValidateSet('generic', 'web', 'node')] [string]$Stack = 'generic',
-    [ValidateSet('evals', 'verification', 'infrastructure', 'nemoclaw', 'mcp')] [string[]]$Include = @(),
+    [ValidateSet('evals', 'verification', 'infrastructure', 'nemoclaw', 'open-source', 'mcp')] [string[]]$Include = @(),
     [switch]$Force,
     [switch]$AllowNonGit
 )
@@ -35,6 +35,7 @@ if ($Include -contains 'verification') {
 }
 if ($Include -contains 'infrastructure') { $artifacts['templates/optional/INFRASTRUCTURE.md'] = 'INFRASTRUCTURE.md' }
 if ($Include -contains 'nemoclaw') { $artifacts['templates/optional/NEMOCLAW.md'] = 'NEMOCLAW.md' }
+if ($Include -contains 'open-source') { $artifacts['templates/optional/OPEN-SOURCE.md'] = 'OPEN-SOURCE.md' }
 if ($Include -contains 'mcp') {
     $artifacts['mcp-server/index.js'] = '.engineering-playbook/mcp-server/index.js'
     $artifacts['mcp-server/package.json'] = '.engineering-playbook/mcp-server/package.json'
