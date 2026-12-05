@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the optional `regulated` module. `governance/REGULATED-SYSTEMS.md` applies only to projects under GDPR, SOC 2 or ISO 27001 commitments, the EU Cyber Resilience Act, DORA or the EU AI Act. It starts with the decisions to record, then covers supply chain, privacy, extensions, incidents, exit, AI systems and honest compliance wording.
+- The constitution now forbids claiming compliance or a certification that no current audit supports, and points regulated deployments to the new module. The skills policy forbids fetching extensions at runtime in regulated or production environments.
 - The installed `npm audit` workflow now runs on pushes to `main`, pull requests and weekly, installs without lifecycle scripts, verifies registry signatures, and fails when the audit fails.
 
 ## 1.2.0 — 2026-12-05

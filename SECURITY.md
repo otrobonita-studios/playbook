@@ -9,3 +9,5 @@ Include the affected revision, reproduction steps, potential impact, and any saf
 ## Scope
 
 The playbook is a configurable foundation, not a security product or guarantee. Teams remain responsible for adapting its policies, permissions, controls, evaluations, and release checks to their own system and threat model.
+
+For regulated systems, separate **What holds today** from **Planned** controls in your project `SECURITY.md`, and install the `regulated` module to get the checklist in [templates/governance/REGULATED-SYSTEMS.md](templates/governance/REGULATED-SYSTEMS.md).

@@ -1,6 +1,6 @@
 # Otrobonita Engineering Playbook
 
-An installable starting point for safer AI-assisted engineering. It adds editable governance, guardrails, agent instructions, specification templates, session handover, and stack-appropriate dependency auditing to an existing project. Evaluation, deterministic verification, concurrent-agent guidance, infrastructure context, NemoClaw isolation guidance, an open-sourcing guide, and a local MCP server are optional modules.
+An installable starting point for safer AI-assisted engineering. It adds editable governance, guardrails, agent instructions, specification templates, session handover, and stack-appropriate dependency auditing to an existing project. Evaluation, deterministic verification, concurrent-agent guidance, infrastructure context, NemoClaw isolation guidance, an open-sourcing guide, a regulated-systems checklist, and a local MCP server are optional modules.
 
 This repository does not make an AI system safe by itself. It provides an executable starting point that each team must adapt to its architecture, risks, commands, owners, and release process.
 
@@ -38,6 +38,7 @@ Optional modules:
 | `infrastructure` | `INFRASTRUCTURE.md` | Maps environments, services, secrets, deployment, ownership, and rollback |
 | `nemoclaw` | `NEMOCLAW.md` | Defines an isolation contract and verification checklist; it does not create a sandbox |
 | `open-source` | `OPEN-SOURCE.md` | Only for a private or commercial repository that is about to be published: an owner interview, then checks and a sign-off gate before anything goes public |
+| `regulated` | `governance/REGULATED-SYSTEMS.md` | Only for projects under GDPR, SOC 2 or ISO 27001 commitments, the EU Cyber Resilience Act, DORA or the EU AI Act: supply chain, privacy, incident, exit, AI and compliance-wording checks |
 | `mcp` | `.engineering-playbook/mcp-server/` | Installs a local MCP server exposing selected playbook artifacts |
 
 ## Prerequisites
@@ -54,7 +55,7 @@ Optional modules:
 
 ./setup.sh /absolute/path/to/project \
   --stack web \
-  --include evals,verification,infrastructure,nemoclaw,open-source,mcp
+  --include evals,verification,infrastructure,nemoclaw,open-source,regulated,mcp
 ```
 
 ## Install with PowerShell
@@ -65,7 +66,7 @@ Optional modules:
 ./setup.ps1 `
   -TargetDir 'E:\development\my-project' `
   -Stack web `
-  -Include evals,verification,infrastructure,nemoclaw,open-source,mcp
+  -Include evals,verification,infrastructure,nemoclaw,open-source,regulated,mcp
 ```
 
 If script execution is disabled for the current PowerShell process:
@@ -100,13 +101,13 @@ Installation is complete when the files are present. Adoption is complete only w
 
 ```text
 ./setup.sh TARGET [--stack generic|web|node]
-                  [--include evals,verification,infrastructure,nemoclaw,open-source,mcp]
+                  [--include evals,verification,infrastructure,nemoclaw,open-source,regulated,mcp]
                   [--force]
                   [--allow-non-git]
 
 ./setup.ps1 -TargetDir PATH
             [-Stack generic|web|node]
-            [-Include evals,verification,infrastructure,nemoclaw,open-source,mcp]
+            [-Include evals,verification,infrastructure,nemoclaw,open-source,regulated,mcp]
             [-Force]
             [-AllowNonGit]
 ```

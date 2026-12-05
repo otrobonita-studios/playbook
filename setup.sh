@@ -14,7 +14,7 @@ Usage: ./setup.sh TARGET [options]
 
 Options:
   --stack NAME                 Record the project stack (default: generic).
-  --include LIST               Optional modules: evals,verification,infrastructure,nemoclaw,open-source,mcp.
+  --include LIST               Optional modules: evals,verification,infrastructure,nemoclaw,open-source,regulated,mcp.
   --force                      Back up conflicting files, then replace them.
   --allow-non-git              Permit installation outside a Git repository.
   --help                       Show this help.
@@ -49,7 +49,7 @@ declare -a MODULES=()
 if [[ -n "$INCLUDE" ]]; then IFS=',' read -r -a MODULES <<< "$INCLUDE"; fi
 has_module() { local wanted="$1"; local item; for item in "${MODULES[@]}"; do [[ "$item" == "$wanted" ]] && return 0; done; return 1; }
 for module in "${MODULES[@]}"; do
-    case "$module" in evals|verification|infrastructure|nemoclaw|open-source|mcp|'') ;; *) echo "Unknown module: $module" >&2; exit 2 ;; esac
+    case "$module" in evals|verification|infrastructure|nemoclaw|open-source|regulated|mcp|'') ;; *) echo "Unknown module: $module" >&2; exit 2 ;; esac
 done
 
 declare -a SOURCES=(
@@ -77,6 +77,7 @@ fi
 if has_module infrastructure; then SOURCES+=("templates/optional/INFRASTRUCTURE.md"); DESTINATIONS+=("INFRASTRUCTURE.md"); fi
 if has_module nemoclaw; then SOURCES+=("templates/optional/NEMOCLAW.md"); DESTINATIONS+=("NEMOCLAW.md"); fi
 if has_module open-source; then SOURCES+=("templates/optional/OPEN-SOURCE.md"); DESTINATIONS+=("OPEN-SOURCE.md"); fi
+if has_module regulated; then SOURCES+=("templates/governance/REGULATED-SYSTEMS.md"); DESTINATIONS+=("governance/REGULATED-SYSTEMS.md"); fi
 if has_module mcp; then
   SOURCES+=("mcp-server/index.js" "mcp-server/package.json" "mcp-server/README.md")
   DESTINATIONS+=(".engineering-playbook/mcp-server/index.js" ".engineering-playbook/mcp-server/package.json" ".engineering-playbook/mcp-server/README.md")

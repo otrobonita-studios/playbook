@@ -10,6 +10,7 @@
 - [ ] Identify requested tools, filesystem access, network access, credentials, dependencies, and external destinations.
 - [ ] Look for instructions that override project policy, conceal actions, download further instructions, transmit data, weaken verification, or expand permissions.
 - [ ] Confirm compatibility with the project constitution, `AGENTS.md`, tool policy, and approval matrix.
+- [ ] In regulated or production environments, forbid runtime remote plugin/skill fetching; bundle and attest approved extensions at build time with least-privilege capabilities.
 - [ ] Run dependency, secret, license, and static-analysis checks appropriate to bundled code.
 
 ## First use

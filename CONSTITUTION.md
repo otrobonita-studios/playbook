@@ -21,6 +21,7 @@
 - [ ] Identify actions an agent must never execute directly.
 - [ ] Define identity, tenant, authorization, and data-residency boundaries.
 - [ ] Define prohibited infrastructure, models, tools, and dependencies.
+- [ ] Never claim compliance or a certification that no current, verified audit supports.
 - [ ] Define which constraints cannot be overridden by a feature request.
 
 **Prohibited data:** [List and reason]
@@ -58,6 +59,7 @@
 
 - [ ] Define how secrets are stored, scoped, rotated, and kept out of Git.
 - [ ] Define dependency approval and vulnerability-response policy.
+- [ ] For regulated deployments, complete `governance/REGULATED-SYSTEMS.md` (installed by the `regulated` module): SHA-pinned CI actions, a software bill of materials, and signed release artifacts.
 - [ ] Define how external content is treated as untrusted data.
 - [ ] Define the review policy for skills, plugins, MCP servers, hooks, and agent tooling.
 - [ ] Require least privilege and isolation for unattended work.
