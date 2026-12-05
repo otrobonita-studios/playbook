@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 — 2026-12-05
 
 - Added the optional `open-source` module. `OPEN-SOURCE.md` applies only when a private or commercial repository is about to be published. It starts with an interview of the owner, then lists checks and ends in a sign-off gate that blocks publication until it is complete.
+- Updated locked dependencies so `npm audit` reports no vulnerabilities.
 
 ## 1.1.0 — 2026-10-20
 
