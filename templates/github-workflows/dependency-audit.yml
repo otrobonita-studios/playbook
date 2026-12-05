@@ -1,7 +1,10 @@
 name: Dependency Audit
 on:
+  push:
+    branches: [main]
+  pull_request:
   schedule:
-    - cron: '0 3 1 * *'  # 1st day of month at 03:00 UTC
+    - cron: '0 3 * * 1'  # Weekly on Monday at 03:00 UTC
   workflow_dispatch:
 
 jobs:
@@ -10,20 +13,23 @@ jobs:
     permissions:
       contents: read
     steps:
+      # Regulated repos: pin every action to its full 40-char commit SHA instead of @v4
       - uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
-      - name: Run npm audit
-        run: npm audit --audit-level=moderate --json > audit-report.json
+      - name: Install without lifecycle scripts
+        run: npm ci --ignore-scripts
 
-      - name: Check for vulnerable packages
-        if: always()
-        run: test -f audit-report.json || npm audit --json > audit-report.json || true
+      - name: Verify package signatures
+        run: npm audit signatures
+
+      - name: Run npm audit (fail on moderate+)
+        run: npm audit --audit-level=moderate --json > audit-report.json
 
       - name: Upload audit report
         if: always()

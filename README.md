@@ -27,7 +27,7 @@ Core installation:
 | `specs/template/` | Feature specification, technical plan, and task templates |
 | `.engineering-playbook/install.env` | Installed version, selected stack, and modules |
 
-For `web` and `node` stacks, a read-only monthly `npm audit` workflow is also installed. It reports evidence; it never applies fixes or pushes changes automatically.
+For `web` and `node` stacks, a read-only `npm audit` workflow is also installed. It runs on pushes to `main`, on pull requests and weekly; it installs without lifecycle scripts, verifies registry signatures, and fails on moderate or higher vulnerabilities. It reports evidence; it never applies fixes or pushes changes automatically.
 
 Optional modules:
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The installed `npm audit` workflow now runs on pushes to `main`, pull requests and weekly, installs without lifecycle scripts, verifies registry signatures, and fails when the audit fails.
+
 ## 1.2.0 — 2026-12-05
 
 - Added the optional `open-source` module. `OPEN-SOURCE.md` applies only when a private or commercial repository is about to be published. It starts with an interview of the owner, then lists checks and ends in a sign-off gate that blocks publication until it is complete.
