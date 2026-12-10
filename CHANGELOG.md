@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `OPEN-SOURCE.md` gains checks that a first outside user would otherwise find: addresses in commit trailers, hooks and documented commands run from the folder the documentation names, CI that runs the README's commands on every supported operating system, screenshots taken from the build being published, and a stated place for questions, bugs and vulnerabilities.
+- `AGENTS.md` says that a file which only imports or links it is a pointer and not a copy, that a rule which must always apply belongs in the root file, and how to credit a tool where addresses are not allowed in commit messages.
+
 ## 1.3.0 — 2026-12-05
 
 - Added the optional `regulated` module. `governance/REGULATED-SYSTEMS.md` applies only to projects under GDPR, SOC 2 or ISO 27001 commitments, the EU Cyber Resilience Act, DORA or the EU AI Act. It starts with the decisions to record, then covers supply chain, privacy, extensions, incidents, exit, AI systems and honest compliance wording.

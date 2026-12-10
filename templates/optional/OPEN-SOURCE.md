@@ -96,6 +96,7 @@ Work through the sections in order: clean the boundaries before polishing commun
 
 - [ ] Scan every ref with a secret scanner such as `gitleaks` or `trufflehog`, and search `git log --all -p` for keys, tokens, connection strings, `.env` files, personal email addresses, local paths and internal hostnames.
 - [ ] List every author and committer identity in the history (`git log --all --format='%an <%ae> | %cn <%ce>' | sort -u`).
+- [ ] Read commit trailers as well as author fields. A trailer that credits a co-author or a tool with an address, such as `Co-authored-by: Name <address>`, publishes that address and fails a check that forbids addresses. Agree on one form for crediting a tool, for example `Assisted-by: <tool name>`, and state it in `CONTRIBUTING.md`.
 - [ ] List the largest objects in the history. Archives, model weights, videos and binaries hide there.
 - [ ] Hand every real credential found to the owner for rotation (question 12), not only for deletion.
 - [ ] Run the same scans on test fixtures. A harmless-looking test address can still trip a personal-data check.
@@ -142,24 +143,28 @@ Work through the sections in order: clean the boundaries before polishing commun
 
 ### Community and CI
 
-- [ ] `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, a code of conduct, issue and pull-request templates and dependency-update configuration exist, and agree with each other.
+- [ ] `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, a changelog, a code of conduct, issue and pull-request templates and dependency-update configuration exist, and agree with each other.
+- [ ] The documentation says where a question goes, where a bug goes and where a vulnerability goes. The page for opening a new issue links to all three, so that questions do not arrive as issues.
 - [ ] `CONTRIBUTING.md` states the contribution terms from question 9 and how maintainers review and sign what lands on the default branch.
 - [ ] `SECURITY.md` points to a private vulnerability-reporting channel, never to public issues.
 - [ ] Workflows default to read-only tokens. Code from a fork never runs with secrets or write access, for example under `pull_request_target`.
 - [ ] A pull request from a fork cannot spend money: no paid API keys, GPU runners or preview deployments without a maintainer's approval.
 - [ ] Any bot or workflow that passes issue or pull-request text to a model treats it as untrusted and has no secrets or write access.
 - [ ] CI runs the full verification on every pull request and every push to the default branch. Audits fail when the audit tool itself fails or is offline.
+- [ ] CI runs the commands that the README documents, on every operating system and shell the README says it supports. A test done once on another system goes stale with the next change.
 - [ ] Signature and policy checks read their trusted keys from the base branch, never from the pull request being checked.
 - [ ] `.gitattributes` fixes line endings so contributors on different operating systems produce identical files.
 
 ### Fresh-eyes tests
 
 - [ ] Clone into an empty folder with no private variables, tokens, SSH keys or registry settings, and follow the README word for word: install, lint, type check, build, audit and test.
+- [ ] Run every Git hook and every documented command from the folder the documentation names. Moving code into a subfolder breaks hook paths and "run from this folder" instructions without failing a test.
 - [ ] Build from a checkout without tags and from a single commit.
 - [ ] Build and test in another time zone, operating system and locale. Generated files, archives and timestamps must not depend on any of them, or on the clock.
 - [ ] Look for collisions an outsider will hit, such as two different outputs getting the same file name.
 - [ ] Follow the outsider's path from question 15 and write it down as a guide.
 - [ ] Check every link in the documentation.
+- [ ] Capture every screenshot and recorded demo from the build that will be published. An old picture shows names and features that no longer exist.
 - [ ] Delete stray, empty and untracked files before the snapshot.
 
 ### Data with answers
@@ -214,5 +219,6 @@ The owner, with admin rights on the hosting platform:
 - [ ] Turns on secret scanning and push protection.
 - [ ] Protects the default branch: reviews and passing checks required, no force-push, approval before workflows run for first-time fork contributors.
 - [ ] Checks that the platform detects the licence, the description and website are right, and CI passes on a public clone.
+- [ ] If questions go to a forum on the platform, turns it on, removes the default categories that nobody will answer, and posts one note that says what goes where.
 
 The three statements in [Does this apply?](#does-this-apply) are now false for this repository. Move lasting decisions into `CONTRIBUTING.md`, `AGENTS.md`, the specifications or ADRs, and make sure this file is not in the public tree.

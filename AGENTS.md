@@ -2,7 +2,7 @@
 
 This file defines the common working rules for agents in this repository. Read it before acting. More specific `AGENTS.md` files deeper in the repository may add or override instructions for their directory.
 
-This is the single, tool-agnostic source of agent instructions. Do not add tool-specific copies such as `CLAUDE.md`; if a tool cannot read `AGENTS.md`, give it a one-line pointer to this file instead of duplicated rules.
+This is the single, tool-agnostic source of agent instructions. Do not add tool-specific copies such as `CLAUDE.md`; if a tool cannot read `AGENTS.md`, give it a one-line pointer to this file instead of duplicated rules. A file that only imports or links this file is a pointer, not a copy. Some tools load an `AGENTS.md` in a subdirectory only when they open a file there, so a rule that must always apply belongs in this file.
 
 ## 1. Understand the assignment
 
@@ -66,6 +66,7 @@ This is the single, tool-agnostic source of agent instructions. Do not add tool-
 - Before every commit, inspect `.gitignore`, the staged file list, and the staged diff.
 - Confirm that no `.env` or `.env.*` file is tracked or staged, and scan staged content for secrets.
 - Keep unrelated local changes out of the commit.
+- Credit a tool that helped in the form the project's history checks accept. Where addresses are not allowed in commit messages, use a trailer without one, such as `Assisted-by: <tool name>`.
 
 ## 10. Own the release path
 
