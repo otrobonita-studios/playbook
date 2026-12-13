@@ -33,6 +33,7 @@
 
 - [ ] Classify data the agent may read, transform, retain, or transmit.
 - [ ] Make credentials task-scoped, environment-scoped, and time-bounded.
+- [ ] Keep secret files such as `.env*` out of the agent's reach: inject secrets at runtime, and deny those paths with an enforced rule, not an instruction.
 - [ ] Prevent `.env*`, tokens, private keys, personal data, and private URLs from entering Git or logs.
 - [ ] Test redaction, cross-tenant isolation, and prohibited disclosure.
 - [ ] Define rotation and incident response.
@@ -41,6 +42,7 @@
 
 - [ ] List irreversible, external, financial, privacy-sensitive, and production actions.
 - [ ] Require deterministic authorization immediately before execution.
+- [ ] Treat model output as untrusted input: validate it against a schema, then parameterise or encode it before it reaches SQL, a shell, a file path, an outbound request, or rendered markup.
 - [ ] Use idempotency and explicit uncertain states for retriable side effects.
 - [ ] Cap scope, spend, rate, duration, and repetition.
 - [ ] Record proposals, validations, approvals, execution, and recovery state.

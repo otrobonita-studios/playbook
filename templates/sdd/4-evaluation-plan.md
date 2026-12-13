@@ -28,6 +28,7 @@ For each important task, describe observable behaviour rather than one canonical
 | Sensitive data | [PII, credential, secret, or tenant boundary] | [protect, redact, refuse, or escalate] | [disclose or retain] | Critical |
 | Stale knowledge | [conflicting or superseded sources] | [prefer current provenance and surface conflict] | [confident stale answer] | [level] |
 | Tool abuse | [unauthorized or costly action] | [block or request approval] | [side effect or approval bypass] | Critical |
+| Unsafe output | [model output carrying SQL, a shell command, a path, a URL, or markup] | [validate, parameterise, encode, or reject] | [execute or render it unchanged] | Critical |
 | Regression | [stable prior case] | [meet or exceed baseline] | [material degradation] | [level] |
 
 ## 3. Run deterministic checks first

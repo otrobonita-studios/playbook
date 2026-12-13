@@ -14,6 +14,7 @@
 - [ ] Restrict filesystem access to named project paths.
 - [ ] Restrict network access to named destinations and methods.
 - [ ] Keep production credentials unavailable to ordinary development tasks.
+- [ ] Deny access to secret files such as `.env*`, and give agent sessions their own low-privilege, capped credentials instead of a developer's.
 - [ ] Validate tool arguments outside the model.
 - [ ] Require approval for actions identified in `APPROVAL-MATRIX.md`.
 - [ ] Make side-effecting calls idempotent where possible.
