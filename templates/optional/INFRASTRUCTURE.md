@@ -24,7 +24,7 @@ Replace every placeholder before relying on this document. Its purpose is to sto
 ## Secrets and configuration
 
 - Secret manager: [System and project]
-- Local configuration: [Approved mechanism; never commit `.env*`]
+- Local configuration: [Approved mechanism, preferably secrets injected at runtime; never commit `.env*`]
 - Rotation owner and cadence: [Owner/cadence]
 - Production access approval: [Process]
 

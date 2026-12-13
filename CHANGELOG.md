@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The guardrails and tool policy now keep secret files such as `.env*` out of an agent's reach and treat model output as untrusted input. The evaluation plan gains an unsafe-output case, and `INFRASTRUCTURE.md` prefers secrets injected at runtime for local configuration.
 - `OPEN-SOURCE.md` gains checks that a first outside user would otherwise find: addresses in commit trailers, hooks and documented commands run from the folder the documentation names, CI that runs the README's commands on every supported operating system, screenshots taken from the build being published, and a stated place for questions, bugs and vulnerabilities.
 - `AGENTS.md` says that a file which only imports or links it is a pointer and not a copy, that a rule which must always apply belongs in the root file, and how to credit a tool where addresses are not allowed in commit messages.
 
