@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0 — 2026-12-13
 
 - Added the optional `security` module. `SECURITY-TESTING.md` pairs each security rule with the test that proves it: secrets and access, including how to choose a secret manager; automated gates; validation, fail-closed and data-level authorization rules; resilience; and the changes that require a manual review or penetration test. `INCIDENT-RUNBOOK.md` is a one-page plan for revoking credentials, isolating a service, preserving evidence and holding a blameless review. `.github/workflows/secret-scan.yml` scans the whole Git history on pushes to `main` and on pull requests, with a pinned, checksum-verified scanner that never prints a secret.
 - The guardrails and tool policy now keep secret files such as `.env*` out of an agent's reach and treat model output as untrusted input. The evaluation plan gains an unsafe-output case, and `INFRASTRUCTURE.md` prefers secrets injected at runtime for local configuration.
